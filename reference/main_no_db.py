@@ -6,6 +6,7 @@ from fastapi import Response, status, HTTPException
 import psycopg
 from psycopg.rows import DictRow
 import time
+import os
 
 app = FastAPI()
 
@@ -15,7 +16,7 @@ class Post(BaseModel):
     
 while True:
     try:
-        conn = psycopg.connect(dbname="fastapi", user="postgres", password="56785678", host="localhost", row_factory=DictRow)
+        conn = psycopg.connect(dbname="fastapi", user="postgres", password=os.environ["DATABASE_PASSWORD"], host="localhost", row_factory=DictRow)
         cursor = conn.cursor()
         print("Database connection is successfully established!")
         break

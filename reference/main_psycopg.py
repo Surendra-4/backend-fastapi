@@ -6,6 +6,7 @@ from fastapi import Response, status, HTTPException
 import psycopg
 from psycopg.rows import dict_row
 import time
+import os
 
 app = FastAPI()
 
@@ -18,7 +19,7 @@ class Post(BaseModel):
 # This loop ensures that we establish a DB connection before any request appears to the server   
 while True:
     try:
-        conn = psycopg.connect(dbname="fastapi", user="postgres", password="56785678", host="localhost", row_factory=dict_row)
+        conn = psycopg.connect(dbname="fastapi", user="postgres", password=os.environ["DATABASE_PASSWORD"], host="localhost", row_factory=dict_row)
         cursor = conn.cursor()
         print("Database connection is successfully established!")
         break

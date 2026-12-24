@@ -6,6 +6,7 @@ from fastapi import Response, status, HTTPException
 import psycopg
 from psycopg.rows import dict_row
 import time
+import os
 import models
 from database import Base, engine, get_db
 from sqlalchemy.orm import Session
@@ -21,7 +22,7 @@ class Post(BaseModel):
     
 while True:
     try:
-        conn = psycopg.connect(dbname="fastapi", user="postgres", password="56785678", host="localhost", row_factory=dict_row)
+        conn = psycopg.connect(dbname="fastapi", user="postgres", password=os.environ["DATABASE_PASSWORD"], host="localhost", row_factory=dict_row)
         cursor = conn.cursor()
         print("Database connection is successfully established!")
         break

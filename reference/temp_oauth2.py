@@ -1,3 +1,4 @@
+import os
 import jwt
 from jwt import PyJWTError
 from fastapi import HTTPException, status, Depends
@@ -9,7 +10,7 @@ from ..app import models, schemas
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl='login')
 
-SECRET = '7eecd5c74e0efe40bcbab0003d1300ff79f8e2c90f849d1548e16626b0d79d7a'
+SECRET = os.environ["SECRET_KEY"]
 ALGORITHM = 'HS256'
 EXPIRATION_TIME = 5
 
